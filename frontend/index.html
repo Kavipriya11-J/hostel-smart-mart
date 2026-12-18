@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hostel Smart Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="poster-shell">
+    <!-- Top Poster Hero (Mirrors Reference Layout & Type Hierarchy) -->
+    <header class="hero-poster">
+      <div class="hero-left">
+        <div class="brand-lockup">
+          <div class="brand-emblem" aria-hidden="true">HSM</div>
+          <div>
+            <div class="brand-kicker">HOSTEL &amp; GUEST MART</div>
+            <div class="brand-sub">24/7 RESIDENT CONVENIENCE</div>
+          </div>
+        </div>
+
+        <p class="script-eyebrow">More Than Just a Store ♡</p>
+        <h1 class="hero-title">HOSTEL SMART MART</h1>
+        <div class="hero-pill">IT'S YOUR <span>HOME</span></div>
+
+        <p class="hero-copy">
+          Safe, Fast &amp; Daily Essentials Delivered Straight to Every Room.
+        </p>
+        <div class="hero-tagline">Shop. Study. Save.</div>
+      </div>
+
+      <div class="hero-right">
+        <img
+          src="https://images.unsplash.com/photo-1555854877-bab0e564b8d5?auto=format&fit=crop&w=1000&q=80"
+          alt="Hostel Smart Mart building and courtyard"
+          class="hero-photo"
+        />
+        <div class="priority-badge">
+          <span class="badge-heart">♡</span>
+          <span class="badge-script">Your Comfort,</span>
+          <span class="badge-caps">OUR PRIORITY</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 5 Circular Feature Highlights (From Reference Strip) -->
+    <section class="features-strip" aria-label="Mart highlights">
+      <div class="feature-item">
+        <div class="feature-circle">✓</div>
+        <span>Safe &amp; Verified</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-circle">⚡</div>
+        <span>Instant Restock</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-circle">🚪</div>
+        <span>Doorstep Drop</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-circle">🥗</div>
+        <span>Fresh Snacks</span>
+      </div>
+      <div class="feature-item">
+        <div class="feature-circle">📘</div>
+        <span>Exam Essentials</span>
+      </div>
+    </section>
+
+    <!-- Catalog Controls & Cart Trigger -->
+    <main class="mart-section">
+      <div class="toolbar">
+        <div class="filters" id="categoryFilters">
+          <button class="filter-btn active" data-category="All">All</button>
+          <button class="filter-btn" data-category="Snacks">Snacks</button>
+          <button class="filter-btn" data-category="Beverages">Beverages</button>
+          <button class="filter-btn" data-category="Essentials">Essentials</button>
+          <button class="filter-btn" data-category="Electronics">Electronics</button>
+          <button class="filter-btn" data-category="Stationery">Stationery</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search items..."
+            aria-label="Search items"
+          />
+          <button id="openCartBtn" class="cart-btn">
+            Cart (<span id="cartCount">0</span>)
+          </button>
+          <button id="openOrdersBtn" class="secondary-btn">Orders</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="product-grid"></div>
+    </main>
+
+    <!-- Bottom Contact Bar (Mirrors Reference Footer) -->
+    <footer class="poster-footer">
+      <div class="footer-block">
+        <span class="footer-icon">💬</span>
+        <div>
+          <div class="footer-label">WHATSAPP US</div>
+          <div class="footer-value">0349 5324352</div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-block">
+        <span class="footer-icon">📍</span>
+        <div>
+          <div class="footer-value">Hostel Block A, Ground Mart</div>
+          <div class="footer-sub">Open Daily • 06:00 – 23:30</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <aside id="cartDrawer" class="drawer hidden" aria-label="Shopping Cart">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2>Your Basket</h2>
+        <button id="closeCartBtn" class="icon-btn" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cartItems" class="drawer-body"></div>
+      <div class="drawer-total">
+        <span>Total</span>
+        <strong id="cartTotal">₹0.00</strong>
+      </div>
+      <form id="checkoutForm" class="checkout-form">
+        <input type="text" id="studentName" placeholder="Student Name" required />
+        <input type="text" id="roomNumber" placeholder="Room / Bed No. (e.g. B-204)" required />
+        <input type="tel" id="phoneNumber" placeholder="Mobile / WhatsApp" required />
+        <select id="paymentMethod">
+          <option value="Room Ledger">Room Ledger</option>
+          <option value="UPI on Delivery">UPI on Delivery</option>
+          <option value="Cash">Cash</option>
+        </select>
+        <button type="submit" class="primary-btn">Place Hostel Order</button>
+      </form>
+      <div id="orderFeedback" class="feedback"></div>
+    </div>
+  </aside>
+
+  <!-- Recent Orders Modal -->
+  <aside id="ordersDrawer" class="drawer hidden" aria-label="Recent Orders">
+    <div class="drawer-card">
+      <div class="drawer-header">
+        <h2>Recent Orders</h2>
+        <button id="closeOrdersBtn" class="icon-btn" aria-label="Close orders">✕</button>
+      </div>
+      <div id="ordersList" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
