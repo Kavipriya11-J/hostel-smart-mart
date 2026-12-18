@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
 
 from backend.database import get_connection, init_db
 from backend.models import OrderCreate, OrderItemOut, OrderOut, ProductCreate, ProductOut
@@ -12,6 +13,10 @@ from backend.seed import seed_products
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
+
+
+class RestockIn(BaseModel):
+    add_stock: int = Field(..., gt=0, le=500)
 
 
 @asynccontextmanager
@@ -34,7 +39,7 @@ app.add_middleware(
 app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 
 
-@app.get("/")
+@app.api_route("/", methods=["GET", "HEAD"])
 def serve_index() -> FileResponse:
     return FileResponse(FRONTEND_DIR / "index.html")
 
@@ -81,6 +86,25 @@ def create_product(payload: ProductCreate):
             ),
         )
         row = conn.execute("SELECT * FROM products WHERE id = ?", (cur.lastrowid,)).fetchone()
+    return dict(row)
+
+
+@app.patch("/api/products/{product_id}/restock", response_model=ProductOut)
+def restock_product(product_id: int, payload: RestockIn):
+    with get_connection() as conn:
+        existing = conn.execute(
+            "SELECT id FROM products WHERE id = ?", (product_id,)
+        ).fetchone()
+        if not existing:
+            raise HTTPException(status_code=404, detail=f"Product {product_id} not found")
+
+        conn.execute(
+            "UPDATE products SET stock = stock + ? WHERE id = ?",
+            (payload.add_stock, product_id),
+        )
+        row = conn.execute(
+            "SELECT * FROM products WHERE id = ?", (product_id,)
+        ).fetchone()
     return dict(row)
 
 
